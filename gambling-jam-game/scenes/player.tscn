@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cloyj108gvs71"]
 
 [ext_resource type="Script" uid="uid://d0d0yb0ygjaod" path="res://scripts/player.gd" id="1_3vyb7"]
+[ext_resource type="PackedScene" uid="uid://crche4bgbwnyd" path="res://scenes/weapon.tscn" id="2_g2els"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(67, 63)
@@ -20,3 +21,5 @@ one_shot = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=251672518]
 position_smoothing_enabled = true
+
+[node name="Weapon" parent="." unique_id=210427509 instance=ExtResource("2_g2els")]
