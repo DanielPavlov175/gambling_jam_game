@@ -15,7 +15,7 @@ shape = SubResource("RectangleShape2D_g4v7s")
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=747838675]
 polygon = PackedVector2Array(-34, -32, 33, -32, 33, 31, -34, 31)
 
-[node name="CooldownTimer" type="Timer" parent="." unique_id=742595569]
+[node name="DashCooldown" type="Timer" parent="." unique_id=742595569]
 one_shot = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=251672518]

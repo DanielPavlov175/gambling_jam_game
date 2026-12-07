@@ -4,7 +4,7 @@ const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
 const ACCEL = 2000
 const DASH_SPEED = 1500
-@onready var cooldown_timer: Timer = $CooldownTimer
+@onready var dash_cooldown: Timer = $DashCooldown
 
 func _physics_process(delta: float) -> void:
 	gravity(delta)
@@ -30,8 +30,9 @@ func move(delta: float):
 		velocity.x = move_toward(velocity.x, 0, ACCEL*delta)
 
 func dash(delta: float):
-	if Input.is_action_just_pressed("dash") and cooldown_timer.is_stopped():
+	if Input.is_action_just_pressed("dash") and dash_cooldown.is_stopped():
 		var direction := Input.get_axis("left", "right")
+		dash_cooldown.start()
 		if direction:
 			velocity.x = direction*DASH_SPEED
 		else:
