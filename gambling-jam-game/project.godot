@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="gambling_jam_game"
-run/main_scene="uid://ddtju8gn318up"
+run/main_scene="uid://d4ivtw7545u8h"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
