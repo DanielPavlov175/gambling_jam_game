@@ -1,0 +1,37 @@
+extends CharacterBody2D
+
+@export var enemy_data: EnemyData
+var speed: int
+var health: int
+var player: CharacterBody2D
+
+func _ready() -> void:
+	speed = enemy_data.move_speed
+	health = enemy_data.max_health
+
+func _physics_process(delta: float) -> void:
+	if !enemy_data:
+		push_warning("missing enemydata resource")
+	
+	if player:
+		var direction= (player.global_position - global_position).normalized()
+		velocity = direction*speed
+	else:
+		velocity = Vector2.ZERO
+	
+	gravity(delta)
+	move_and_slide()
+
+func _on_detection_area_body_entered(player_body: CharacterBody2D) -> void:
+	player = player_body
+	print("player has entered")
+
+func _on_detection_area_body_exited(player_body: CharacterBody2D) -> void:
+	if player_body == player:
+		player = null
+		print("player has exited")
+	
+
+func gravity(delta: float):
+	if not is_on_floor():
+		velocity += Vector2(0, 40000) * delta
