@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="ItemsData" format=3 uid="uid://0wqnpuuuklrc"]
+
+[ext_resource type="Script" uid="uid://bogrgxxhypqrc" path="res://scripts/items/items_data.gd" id="1_kngh7"]
+
+[resource]
+script = ExtResource("1_kngh7")
+item_name = "Adrenaline"
+description = "Increases attack speed"
