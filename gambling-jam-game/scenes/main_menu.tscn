@@ -37,7 +37,7 @@ text = "SETTINGS"
 
 [node name="Button3" type="Button" parent="VBoxContainer" unique_id=374505006]
 layout_mode = 2
-text = "OPTIONS"
+text = "CREDITS"
 
 [node name="Button4" type="Button" parent="VBoxContainer" unique_id=2029228764]
 layout_mode = 2
