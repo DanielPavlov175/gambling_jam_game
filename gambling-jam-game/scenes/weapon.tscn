@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://crche4bgbwnyd"]
 
-[ext_resource type="Script" uid="uid://8kw4k5o3tof7" path="res://scripts/weapon.gd" id="1_uxn4k"]
+[ext_resource type="Script" uid="uid://8kw4k5o3tof7" path="res://scripts/weapons/weapon.gd" id="1_uxn4k"]
 [ext_resource type="Texture2D" uid="uid://5i3pnu8wh2op" path="res://assets/1_bat_anim.png" id="2_8fp1k"]
 [ext_resource type="Texture2D" uid="uid://yu04ahq2ejs6" path="res://assets/1_bat.png" id="2_bmw2d"]
 [ext_resource type="Texture2D" uid="uid://d0hch74bdmvul" path="res://assets/2_gun.png" id="3_bmw2d"]
