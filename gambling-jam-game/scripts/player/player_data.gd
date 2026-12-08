@@ -1,11 +1,9 @@
-extends Node
+extends Resource
 
+class_name PlayerData
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+@export var max_health: int
+@export var health: int
+@export var attack_speed: int
+@export var damage: int
+@export var crit: int
