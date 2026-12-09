@@ -10,15 +10,8 @@ func _ready() -> void:
 	health = enemy_data.max_health
 
 func _physics_process(delta: float) -> void:
-	if !enemy_data:
-		push_warning("missing enemydata resource")
-	
-	if player:
-		var direction= (player.global_position - global_position).normalized()
-		velocity = direction*speed
-	else:
-		velocity = Vector2.ZERO
-	
+	missing_enemy_data()
+	chase_player()
 	gravity(delta)
 	move_and_slide()
 
@@ -30,8 +23,18 @@ func _on_detection_area_body_exited(player_body: CharacterBody2D) -> void:
 	if player_body == player:
 		player = null
 		print("player has exited")
-	
+
+func chase_player():
+	if player:
+		var direction= (player.global_position - global_position).normalized()
+		velocity.x = direction.x*speed
+	else:
+		velocity.x = 0
+
+func missing_enemy_data():
+	if !enemy_data:
+		push_warning("missing enemydata resource")
 
 func gravity(delta: float):
 	if not is_on_floor():
-		velocity += Vector2(0, 40000) * delta
+		velocity += get_gravity() * delta

@@ -10,6 +10,8 @@ size = Vector2(43, 63)
 radius = 546.00824
 
 [node name="Enemy" type="CharacterBody2D" unique_id=1516238026]
+collision_layer = 4
+collision_mask = 3
 script = ExtResource("1_7p1mj")
 enemy_data = ExtResource("2_md0e3")
 
@@ -25,6 +27,7 @@ shape = SubResource("RectangleShape2D_g4v7s")
 
 [node name="DetectionArea" type="Area2D" parent="." unique_id=238235063]
 collision_layer = 0
+collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=324095408]
 shape = SubResource("CircleShape2D_g4v7s")
