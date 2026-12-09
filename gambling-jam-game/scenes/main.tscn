@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://cloyj108gvs71" path="res://scenes/player.tscn" id="1_o5qli"]
 [ext_resource type="PackedScene" uid="uid://5eeaf6e7f66e" path="res://scenes/pause_menu.tscn" id="2_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://cgujqyomy25vl" path="res://scenes/hud.tscn" id="4_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://yd8ragar1qfu" path="res://scenes/death_menu.tscn" id="5_tbgi4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(1419, 165)
@@ -34,3 +35,5 @@ position = Vector2(-333, -5)
 
 [node name="pause_menu" parent="hud" unique_id=465593028 instance=ExtResource("2_jyhfs")]
 visible = true
+
+[node name="death_menu" parent="hud" unique_id=1248509023 instance=ExtResource("5_tbgi4")]
