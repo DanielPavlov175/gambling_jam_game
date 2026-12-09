@@ -6,3 +6,6 @@ enum weapons
 }
 
 var current_weapon = weapons.bat
+
+
+var died = false

@@ -1,18 +1,36 @@
 extends CharacterBody2D
 
+var PLAYER = preload("uid://dtwmscq2b34fp")
+
 const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
 const ACCEL = 2000
 const DASH_SPEED = 1500
 const DASH_FRICTION = 10000
 @onready var dash_cooldown: Timer = $DashCooldown
+const DEFAULT_MAX_HEALTH = 100
+const DEFAULT_HEALTH = 100
+const DEFAULT_ATTACK_SPEED = 1
+const DEFAULT_DAMAGE = 1
+const DEFAULT_CRIT = 0
+
+func _ready() -> void:
+	PLAYER.max_health = DEFAULT_MAX_HEALTH
+	PLAYER.health = DEFAULT_HEALTH
+	PLAYER.attack_speed = DEFAULT_ATTACK_SPEED
+	PLAYER.damage = DEFAULT_DAMAGE
+	PLAYER.crit = DEFAULT_CRIT
+	Engine.time_scale = 1
 
 func _physics_process(delta: float) -> void:
 	gravity(delta)
 	jump()
 	move(delta)
 	dash(delta)
-
+	death()
+	if Input.is_action_just_pressed("kill"):
+		PLAYER.health = 0
+	print(PLAYER.health)
 	move_and_slide()
 
 func gravity(delta: float):
@@ -40,4 +58,7 @@ func dash(delta: float):
 			velocity.x = move_toward(velocity.x, 0, DASH_FRICTION*delta)
 		
 		
-	
+func death():
+	if PLAYER.health <= 0:
+		Manager.died = true
+		Engine.time_scale = 0
