@@ -10,8 +10,20 @@ func _ready() -> void:
 	health = enemy_data.max_health
 
 func _physics_process(delta: float) -> void:
+<<<<<<< Updated upstream
 	missing_enemy_data()
 	chase_player()
+=======
+	if !enemy_data:
+		push_warning("missing enemydata resource")
+	
+	if player:
+		var direction= (player.global_position - global_position).normalized()
+		velocity.x = direction.x*speed
+	else:
+		velocity.x = 0
+	
+>>>>>>> Stashed changes
 	gravity(delta)
 	move_and_slide()
 
