@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dr71ty5bh01a8"]
 
-[ext_resource type="Script" uid="uid://dss3uncd7ybmi" path="res://scripts/enemy.gd" id="1_yp6i7"]
+[ext_resource type="Script" uid="uid://dss3uncd7ybmi" path="res://scripts/enemies/enemy.gd" id="1_7p1mj"]
+[ext_resource type="Resource" uid="uid://bnroxa50r2hfu" path="res://resourses/enemy1.tres" id="2_md0e3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(43, 63)
@@ -9,7 +10,10 @@ size = Vector2(43, 63)
 radius = 546.00824
 
 [node name="Enemy" type="CharacterBody2D" unique_id=1516238026]
-script = ExtResource("1_yp6i7")
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_7p1mj")
+enemy_data = ExtResource("2_md0e3")
 
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=652210810]
 position = Vector2(-0.17910528, 0)
@@ -23,6 +27,7 @@ shape = SubResource("RectangleShape2D_g4v7s")
 
 [node name="DetectionArea" type="Area2D" parent="." unique_id=238235063]
 collision_layer = 0
+collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=324095408]
 shape = SubResource("CircleShape2D_g4v7s")
