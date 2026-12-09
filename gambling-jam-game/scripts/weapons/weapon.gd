@@ -9,38 +9,6 @@ func attack():
 	pass
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 #extends CharacterBody2D
 #
 #const weapon_manager_script = preload("uid://oj0pcyoj4rxi")
