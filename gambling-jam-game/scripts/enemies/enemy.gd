@@ -1,13 +1,19 @@
 extends CharacterBody2D
 
+@onready var damage_timer: Timer = $Timer
+@onready var hitbox: Area2D = $Hitbox
+
 @export var enemy_data: EnemyData
 var speed: int
 var health: int
+var damage: int
 var player: CharacterBody2D
 
 func _ready() -> void:
+	add_to_group("enemies")
 	speed = enemy_data.move_speed
 	health = enemy_data.max_health
+	damage = enemy_data.contact_damage
 
 func _physics_process(delta: float) -> void:
 	missing_enemy_data()
@@ -38,3 +44,17 @@ func missing_enemy_data():
 func gravity(delta: float):
 	if not is_on_floor():
 		velocity += get_gravity() * delta
+
+func _on_hitbox_body_entered(body: Node2D) -> void:
+	if body.is_in_group("player"):
+		body.take_damage(damage)
+		damage_timer.start()
+		
+func _on_timer_timeout() -> void:
+	for body in hitbox.get_overlapping_bodies():
+		if body.has_method("take_damage"):
+			body.take_damage(damage)
+
+func _on_hitbox_body_exited(_body: Node2D) -> void:
+	if hitbox.get_overlapping_bodies().is_empty():
+		damage_timer.stop()

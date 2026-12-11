@@ -15,6 +15,7 @@ const DEFAULT_DAMAGE = 1
 const DEFAULT_CRIT = 0
 
 func _ready() -> void:
+	add_to_group("player")
 	PLAYER.max_health = DEFAULT_MAX_HEALTH
 	PLAYER.health = DEFAULT_HEALTH
 	PLAYER.attack_speed = DEFAULT_ATTACK_SPEED
@@ -62,3 +63,7 @@ func death():
 	if PLAYER.health <= 0:
 		Manager.died = true
 		Engine.time_scale = 0
+
+func take_damage(amount: int):
+	PLAYER.health -= amount
+	print("hp: ", PLAYER.health)
