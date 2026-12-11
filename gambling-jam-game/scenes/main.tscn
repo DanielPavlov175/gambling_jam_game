@@ -11,13 +11,13 @@ size = Vector2(1419, 165)
 
 [node name="main" type="Node2D" unique_id=1150413432]
 
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=315062470]
+[node name="World" type="StaticBody2D" parent="." unique_id=315062470]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1316481604]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World" unique_id=1316481604]
 position = Vector2(18.5, 155)
 shape = SubResource("RectangleShape2D_g4v7s")
 
-[node name="Polygon2D" type="Polygon2D" parent="StaticBody2D" unique_id=1095966103]
+[node name="Polygon2D" type="Polygon2D" parent="World" unique_id=1095966103]
 position = Vector2(-845.0294, -20.84848)
 scale = Vector2(3.4779413, 0.9878788)
 color = Color(0, 0, 0, 1)
@@ -25,7 +25,7 @@ polygon = PackedVector2Array(45, 95, 452, 95, 452, 178.75006, 452, 260, 44, 260)
 
 [node name="Enemies" type="Node2D" parent="." unique_id=123151301]
 
-[node name="FlyingEnemy" parent="Enemies" unique_id=1516238026 instance=ExtResource("1_0wfyh")]
+[node name="Enemy" parent="Enemies" unique_id=1516238026 instance=ExtResource("1_0wfyh")]
 position = Vector2(389, -539)
 
 [node name="Player" parent="." unique_id=2073312956 instance=ExtResource("1_o5qli")]

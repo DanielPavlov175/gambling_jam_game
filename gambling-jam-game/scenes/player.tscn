@@ -25,3 +25,4 @@ one_shot = true
 position_smoothing_enabled = true
 
 [node name="Weapon" parent="." unique_id=210427509 instance=ExtResource("2_g2els")]
+script = null
