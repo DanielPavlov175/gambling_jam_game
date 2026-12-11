@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://crche4bgbwnyd"]
+
+[ext_resource type="Texture2D" uid="uid://yu04ahq2ejs6" path="res://assets/1_bat.png" id="2_bmw2d"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_bmw2d")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(188, 159)
+
+[node name="Bat" type="Node2D" unique_id=235957461]
+
+[node name="BatAnimation" type="AnimatedSprite2D" parent="." unique_id=1119260653]
+rotation = 0.7853982
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1637532849]
+position = Vector2(16, 0)
+shape = SubResource("RectangleShape2D_g4v7s")
