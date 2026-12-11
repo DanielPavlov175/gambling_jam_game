@@ -58,3 +58,12 @@ func _on_timer_timeout() -> void:
 func _on_hitbox_body_exited(_body: Node2D) -> void:
 	if hitbox.get_overlapping_bodies().is_empty():
 		damage_timer.stop()
+
+func take_damage(incoming_damage:int):
+	health -= incoming_damage
+	print(health)
+	if health <= 0:
+		die()
+
+func die():
+	queue_free()

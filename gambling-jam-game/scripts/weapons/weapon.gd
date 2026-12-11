@@ -2,7 +2,7 @@ class_name Weapon
 extends Node2D
 
 var attack_speed: float
-var damage: int
+var damage: int = 10
 var durability: int
 
 func attack():
