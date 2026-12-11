@@ -2,7 +2,7 @@ extends Control
 @onready var death_menu: Control = $"."
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	death_menu.visible = Manager.died
 
 
