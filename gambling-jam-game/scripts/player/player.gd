@@ -30,7 +30,6 @@ func _physics_process(delta: float) -> void:
 	death()
 	if Input.is_action_just_pressed("kill"):
 		PLAYER.health = 0
-	print(PLAYER.health)
 	move_and_slide()
 
 func gravity(delta: float):
