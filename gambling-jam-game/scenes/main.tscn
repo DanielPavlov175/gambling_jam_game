@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://ddtju8gn318up"]
 
-[ext_resource type="PackedScene" uid="uid://dr71ty5bh01a8" path="res://scenes/enemy.tscn" id="1_0wfyh"]
 [ext_resource type="PackedScene" uid="uid://cloyj108gvs71" path="res://scenes/player.tscn" id="1_o5qli"]
 [ext_resource type="Script" uid="uid://ch6bsr66qlnqi" path="res://scripts/main.gd" id="1_o6xl0"]
 [ext_resource type="PackedScene" uid="uid://5eeaf6e7f66e" path="res://scenes/pause_menu.tscn" id="2_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://cgujqyomy25vl" path="res://scenes/hud.tscn" id="4_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://yd8ragar1qfu" path="res://scenes/death_menu.tscn" id="5_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://c41g32vetw40v" path="res://scenes/ui.tscn" id="6_o6xl0"]
 [ext_resource type="Script" uid="uid://dnm2ksvbhjry7" path="res://scripts/spawner.gd" id="6_tefeu"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
@@ -26,20 +26,18 @@ scale = Vector2(3.4779413, 0.9878788)
 color = Color(0, 0, 0, 1)
 polygon = PackedVector2Array(45, 95, 452, 95, 452, 178.75006, 452, 260, 44, 260)
 
-[node name="Enemies" type="Node2D" parent="." unique_id=123151301]
-
-[node name="Enemy" parent="Enemies" unique_id=1516238026 instance=ExtResource("1_0wfyh")]
-position = Vector2(389, -539)
-
 [node name="Player" parent="." unique_id=2073312956 instance=ExtResource("1_o5qli")]
 position = Vector2(-333, -5)
 
 [node name="hud" parent="." unique_id=140957871 instance=ExtResource("4_jyhfs")]
 
+[node name="ui" parent="hud" unique_id=1719312755 instance=ExtResource("6_o6xl0")]
+
 [node name="pause_menu" parent="hud" unique_id=465593028 instance=ExtResource("2_jyhfs")]
 visible = true
 
 [node name="death_menu" parent="hud" unique_id=1248509023 instance=ExtResource("5_tbgi4")]
+visible = true
 
 [node name="spawner" type="Node2D" parent="." unique_id=2119569883]
 position = Vector2(-402, -397)
