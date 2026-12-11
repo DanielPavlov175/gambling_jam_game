@@ -15,19 +15,24 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
-size = Vector2(188, 159)
+size = Vector2(188, 164.47101)
 
 [node name="Bat" type="Node2D" unique_id=235957461]
 script = ExtResource("1_cnldk")
 
-[node name="BatAnimation" type="AnimatedSprite2D" parent="." unique_id=1119260653]
+[node name="Node2D" type="Node2D" parent="." unique_id=1248122464]
+
+[node name="BatAnimation" type="AnimatedSprite2D" parent="Node2D" unique_id=1119260653]
+position = Vector2(100, 0)
 rotation = 0.7853982
+scale = Vector2(0.99999994, 0.99999994)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 
 [node name="AttackArea" type="Area2D" parent="." unique_id=1648228541]
+position = Vector2(100.764496, -2.2355042)
 collision_layer = 0
 collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea" unique_id=1637532849]
-position = Vector2(16, 0)
+position = Vector2(15.236, 0)
 shape = SubResource("RectangleShape2D_g4v7s")
