@@ -11,6 +11,6 @@ var current_weapon = weapons.bat
 var died = false
 
 
-var wave = 1
+var wave = 0
 var wave_points = 100
-var enemy_count
+var enemy_count: int = 0

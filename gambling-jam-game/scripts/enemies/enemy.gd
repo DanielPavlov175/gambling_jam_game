@@ -20,6 +20,8 @@ func _physics_process(delta: float) -> void:
 	chase_player()
 	gravity(delta)
 	move_and_slide()
+	if health <= 0:
+		die()
 
 func _on_detection_area_body_entered(player_body: CharacterBody2D) -> void:
 	player = player_body
@@ -32,8 +34,8 @@ func _on_detection_area_body_exited(player_body: CharacterBody2D) -> void:
 
 func chase_player():
 	if player:
-		var direction= (player.global_position - global_position).normalized()
-		velocity.x = direction.x*speed
+		var direction = (player.global_position - global_position).normalized()
+		velocity.x = direction.x * speed
 	else:
 		velocity.x = 0
 
@@ -59,10 +61,13 @@ func _on_hitbox_body_exited(_body: Node2D) -> void:
 	if hitbox.get_overlapping_bodies().is_empty():
 		damage_timer.stop()
 
-func take_damage(incoming_damage:int):
+func take_damage(incoming_damage: int):
 	health -= incoming_damage
+
 	if health <= 0:
 		die()
 
+
 func die():
+	Manager.enemy_count -= 1
 	queue_free()

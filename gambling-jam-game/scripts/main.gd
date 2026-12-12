@@ -5,11 +5,12 @@ signal spawn_enemies
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if Input.is_action_just_pressed("new_wave"):
+	if Manager.enemy_count == 0:
 		next_wave()
 
 
 func next_wave():
 	Manager.wave += 1
 	Manager.wave_points *= 1.5
+	print("WAVE ", Manager.wave)
 	spawn_enemies.emit()
