@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bpmxpv55wo6ns"]
+
+[ext_resource type="Script" uid="uid://b4ae77vghdlvm" path="res://scripts/weapons/scythe/scythe.gd" id="1_x888x"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jg6gt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x888x"]
+
+[node name="Scythe" type="Node2D" unique_id=868491801]
+script = ExtResource("1_x888x")
+
+[node name="Node2D" type="Node2D" parent="." unique_id=82947965]
+
+[node name="ScytheAnimation" type="AnimatedSprite2D" parent="Node2D" unique_id=1914836762]
+sprite_frames = SubResource("SpriteFrames_jg6gt")
+
+[node name="AttackArea" type="Area2D" parent="." unique_id=1899345373]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea" unique_id=184300534]
+shape = SubResource("RectangleShape2D_x888x")

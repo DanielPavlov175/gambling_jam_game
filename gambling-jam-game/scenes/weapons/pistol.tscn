@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bwal878okgapp"]
+
+[ext_resource type="Script" uid="uid://0wik77hk2msg" path="res://scripts/weapons/Pistol/pistol.gd" id="1_4jni1"]
+[ext_resource type="Texture2D" uid="uid://d0hch74bdmvul" path="res://assets/2_gun.png" id="2_r3071"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4jni1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_r3071")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Pistol" type="Node2D" unique_id=868491801]
+script = ExtResource("1_4jni1")
+attack_speed = null
+damage = null
+durability = null
+weapons_range = null
+
+[node name="Node2D" type="Node2D" parent="." unique_id=82947965]
+
+[node name="PistolAnimation" type="AnimatedSprite2D" parent="Node2D" unique_id=1914836762]
+sprite_frames = SubResource("SpriteFrames_4jni1")
+
+[node name="Muzzle" type="Marker2D" parent="." unique_id=392754392]
+position = Vector2(165, -36)

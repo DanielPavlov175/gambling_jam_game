@@ -1,0 +1,18 @@
+extends Weapon
+
+@onready var attack_area: Area2D = $AttackArea
+@onready var muzzle: Marker2D = $Muzzle
+
+
+func attack():
+	var space_state = get_world_2d().direct_space_state
+	var origin = muzzle.global_position
+	var direction = (get_global_mouse_position() - origin).normalized()
+	var end = origin + direction * weapon_range
+	var querry = PhysicsRayQueryParameters2D.create(origin, end)
+	var result = space_state.intersect_ray(querry)
+	
+	if not result.is_empty():
+		var hit_object = result.collider
+		if hit_object.is_in_group("enemies"):
+			hit_object.get_hit(damage)
