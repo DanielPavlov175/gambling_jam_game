@@ -28,7 +28,7 @@ func _on_spawn_enemies() -> void:
 	enemies_spawn = randi_range(0, remaining_points / enemy_cost)
 	print("Normal: ", enemies_spawn)
 	
-	Manager.enemy_count = enemies_spawn + fast_spawn + tank_spawn
+	Manager.enemy_count += enemies_spawn + fast_spawn + tank_spawn
 	
 	spawn(ENEMY, enemies_spawn)
 	spawn(FAST_ENEMY, fast_spawn)

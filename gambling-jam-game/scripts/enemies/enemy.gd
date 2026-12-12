@@ -63,7 +63,6 @@ func take_damage(incoming_damage:int):
 	health -= incoming_damage
 	if health <= 0:
 		die()
-	print(health)
 
 func die():
 	Manager.enemy_count -= 1

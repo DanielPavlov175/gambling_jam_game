@@ -14,8 +14,8 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_x888x"]
-size = Vector2(863, 1640)
+[sub_resource type="CircleShape2D" id="CircleShape2D_jg6gt"]
+radius = 1097.4634
 
 [node name="Scythe" type="Node2D" unique_id=868491801]
 scale = Vector2(0.2, 0.2)
@@ -32,6 +32,5 @@ sprite_frames = SubResource("SpriteFrames_jg6gt")
 collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea" unique_id=184300534]
-position = Vector2(615, 115)
-scale = Vector2(0.9999998, 0.9999998)
-shape = SubResource("RectangleShape2D_x888x")
+scale = Vector2(0.9999997, 0.9999997)
+shape = SubResource("CircleShape2D_jg6gt")

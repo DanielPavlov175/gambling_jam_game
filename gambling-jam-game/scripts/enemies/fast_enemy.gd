@@ -24,12 +24,10 @@ func _physics_process(delta: float) -> void:
 
 func _on_detection_area_body_entered(player_body: CharacterBody2D) -> void:
 	player = player_body
-	print("player has entered")
 
 func _on_detection_area_body_exited(player_body: CharacterBody2D) -> void:
 	if player_body == player:
 		player = null
-		print("player has exited")
 
 func chase_player():
 	if player:
@@ -64,7 +62,6 @@ func take_damage(incoming_damage:int):
 	health -= incoming_damage
 	if health <= 0:
 		die()
-	print(health)
 
 func die():
 	Manager.enemy_count -= 1

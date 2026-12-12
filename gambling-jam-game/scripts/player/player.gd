@@ -7,6 +7,8 @@ const JUMP_VELOCITY = -400.0
 const ACCEL = 2000
 const DASH_SPEED = 1500
 const DASH_FRICTION = 10000
+var invulnerable: bool
+@onready var i_seconds: Timer = $i_seconds
 @onready var dash_cooldown: Timer = $DashCooldown
 const DEFAULT_MAX_HEALTH = 100
 const DEFAULT_HEALTH = 100
@@ -56,7 +58,11 @@ func dash(delta: float):
 			velocity.x = direction*DASH_SPEED
 		else:
 			velocity.x = move_toward(velocity.x, 0, DASH_FRICTION*delta)
+		invulnerable = true
+		i_seconds.start()
 		
+func _on_i_seconds_timeout() -> void:
+	invulnerable = false
 		
 func death():
 	if PLAYER.health <= 0:
@@ -64,5 +70,5 @@ func death():
 		Engine.time_scale = 0
 
 func take_damage(amount: int):
-	PLAYER.health -= amount
-	print("hp: ", PLAYER.health)
+	if invulnerable == false:
+		PLAYER.health -= amount

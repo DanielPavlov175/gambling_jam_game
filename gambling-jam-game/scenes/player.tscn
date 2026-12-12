@@ -26,6 +26,7 @@ polygon = PackedVector2Array(-34, -32, 33, -32, 33, 31, -34, 31)
 one_shot = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=251672518]
+zoom = Vector2(0.6, 0.6)
 position_smoothing_enabled = true
 
 [node name="WeaponAnchor" type="Marker2D" parent="." unique_id=1544392472]
@@ -34,3 +35,9 @@ script = ExtResource("2_g2els")
 [node name="WeaponManager" type="Node" parent="." unique_id=857736860]
 script = ExtResource("3_dqkch")
 weapon_pool = Array[PackedScene]([ExtResource("4_qlg0r"), ExtResource("5_tuyoq"), ExtResource("6_fjrip"), ExtResource("5_qlg0r")])
+
+[node name="i_seconds" type="Timer" parent="." unique_id=538332754]
+wait_time = 0.5
+one_shot = true
+
+[connection signal="timeout" from="i_seconds" to="." method="_on_i_seconds_timeout"]

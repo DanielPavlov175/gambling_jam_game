@@ -18,7 +18,7 @@ func attack():
 		if enemy.is_in_group("enemies"):
 			enemy.take_damage(damage)
 			
-	scythe.rotation_degrees = -70
+	scythe.rotation_degrees = -180
 	tween = create_tween()
-	tween.tween_property(scythe, "rotation_degrees", 80, 0.4)
+	tween.tween_property(scythe, "rotation_degrees", 180, 0.4)
 	tween.tween_property(scythe, "rotation_degrees", 0, 0.3)

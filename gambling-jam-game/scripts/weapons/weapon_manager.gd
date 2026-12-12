@@ -21,10 +21,7 @@ func switch_weapon():
 	if available_weapons.is_empty():
 		reset_weapon_pool()
 	
-	print(weapon_pool)
-	print(available_weapons)
 	var weapon_scene: PackedScene = available_weapons.pop_back()
-	print(weapon_scene)
 	current_weapon = weapon_scene.instantiate() as Weapon
 	weapon_anchor.add_child(current_weapon)
 	
