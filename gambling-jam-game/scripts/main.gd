@@ -11,6 +11,6 @@ func _process(_delta: float) -> void:
 
 func next_wave():
 	Manager.wave += 1
-	Manager.wave_points *= 1.5
+	Manager.wave_points *= 2
 	print("WAVE ", Manager.wave)
 	spawn_enemies.emit()

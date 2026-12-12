@@ -1,0 +1,10 @@
+[gd_resource type="Resource" format=3 uid="uid://bnroxa50r2hfu"]
+
+[ext_resource type="Script" uid="uid://ilmh4m5tke01" path="res://scripts/enemies/enemy_data.gd" id="1_hnbe0"]
+
+[resource]
+script = ExtResource("1_hnbe0")
+max_health = 50
+move_speed = 200
+contact_damage = 10
+metadata/_custom_type_script = "uid://ilmh4m5tke01"

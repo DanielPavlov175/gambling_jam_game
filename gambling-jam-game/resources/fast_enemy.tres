@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3 uid="uid://cq68k172nlkp3"]
+
+[ext_resource type="Script" uid="uid://ilmh4m5tke01" path="res://scripts/enemies/enemy_data.gd" id="1_3rk1a"]
+
+[resource]
+script = ExtResource("1_3rk1a")
+max_health = 25
+move_speed = 400
+contact_damage = 25

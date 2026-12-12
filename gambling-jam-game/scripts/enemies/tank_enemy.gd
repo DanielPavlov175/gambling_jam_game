@@ -3,7 +3,7 @@ extends CharacterBody2D
 @onready var damage_timer: Timer = $Timer
 @onready var hitbox: Area2D = $Hitbox
 
-@export var enemy_data: EnemyData
+const TANK_ENEMY = preload("uid://b86kbegit5mc6")
 var speed: int
 var health: int
 var damage: int
@@ -11,12 +11,9 @@ var player: CharacterBody2D
 
 func _ready() -> void:
 	add_to_group("enemies")
-	enemy_data.move_speed = 75
-	enemy_data.max_health = 150
-	enemy_data.contact_damage = 25
-	speed = enemy_data.move_speed
-	health = enemy_data.max_health
-	damage = enemy_data.contact_damage
+	speed = TANK_ENEMY.move_speed
+	health = TANK_ENEMY.max_health
+	damage = TANK_ENEMY.contact_damage
 
 func _physics_process(delta: float) -> void:
 	missing_enemy_data()
@@ -42,7 +39,7 @@ func chase_player():
 		velocity.x = 0
 
 func missing_enemy_data():
-	if !enemy_data:
+	if !TANK_ENEMY:
 		push_warning("missing enemydata resource")
 
 func gravity(delta: float):
