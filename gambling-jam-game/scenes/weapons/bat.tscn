@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://crche4bgbwnyd"]
 
-[ext_resource type="Script" uid="uid://bowvlmsatk7vi" path="res://scripts/bat.gd" id="1_cnldk"]
+[ext_resource type="Script" uid="uid://bowvlmsatk7vi" path="res://scripts/weapons/bat/bat.gd" id="1_cnldk"]
 [ext_resource type="Texture2D" uid="uid://yu04ahq2ejs6" path="res://assets/1_bat.png" id="2_bmw2d"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]

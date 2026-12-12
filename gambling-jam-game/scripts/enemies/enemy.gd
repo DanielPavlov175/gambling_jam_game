@@ -61,7 +61,6 @@ func _on_hitbox_body_exited(_body: Node2D) -> void:
 
 func take_damage(incoming_damage:int):
 	health -= incoming_damage
-	print(health)
 	if health <= 0:
 		die()
 

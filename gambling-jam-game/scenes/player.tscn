@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://cloyj108gvs71"]
 
 [ext_resource type="Script" uid="uid://d0d0yb0ygjaod" path="res://scripts/player/player.gd" id="1_3vyb7"]
-[ext_resource type="Script" uid="uid://baoeblrkin1u4" path="res://scripts/weapon_anchor.gd" id="2_g2els"]
+[ext_resource type="Script" uid="uid://baoeblrkin1u4" path="res://scripts/weapons/weapon_anchor.gd" id="2_g2els"]
 [ext_resource type="Script" uid="uid://oj0pcyoj4rxi" path="res://scripts/weapons/weapon_manager.gd" id="3_dqkch"]
-[ext_resource type="PackedScene" uid="uid://crche4bgbwnyd" path="res://scenes/bat.tscn" id="4_qlg0r"]
+[ext_resource type="PackedScene" uid="uid://crche4bgbwnyd" path="res://scenes/weapons/bat.tscn" id="4_qlg0r"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(67, 63)
