@@ -9,7 +9,7 @@ func _ready() -> void:
 	Manager.wave_points = 100
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	healthbar.max_value = PLAYER.max_health
 	healthbar.value = PLAYER.health
 	wave_label.text = "Current wave: " + str(Manager.wave)

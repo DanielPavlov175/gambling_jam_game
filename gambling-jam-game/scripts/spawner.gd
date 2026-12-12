@@ -13,3 +13,4 @@ func _on_spawn_enemies() -> void:
 		add_child(spawn_enemy)
 		time_between.start()
 		await time_between.timeout
+	

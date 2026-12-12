@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://dd1ahuim4d2pu"]
+
+[ext_resource type="Script" uid="uid://dp4urxwb8ix3p" path="res://scripts/enemies/tank_enemy.gd" id="1_oyqd1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(101, 141)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 546.00824
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_md0e3"]
+size = Vector2(101, 141)
+
+[node name="TankEnemy" type="CharacterBody2D" unique_id=1516238026 groups=["enemies"]]
+collision_layer = 4
+script = ExtResource("1_oyqd1")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=652210810]
+position = Vector2(0.2537286, 0.6190491)
+scale = Vector2(1.5074626, 2.2380953)
+color = Color(0.6698726, 0.032668866, 5.255878e-05, 1)
+polygon = PackedVector2Array(-34, -32, 33, -32, 33, -0.32569885, 33, 31, -34, 31)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=890287841]
+position = Vector2(-0.5, -0.5)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=238235063]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=324095408]
+shape = SubResource("CircleShape2D_g4v7s")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=2059642718]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1487618725]
+position = Vector2(-0.5, -0.5)
+shape = SubResource("RectangleShape2D_md0e3")
+
+[node name="Timer" type="Timer" parent="." unique_id=1566457267]
+wait_time = 0.5
+
+[connection signal="body_entered" from="DetectionArea" to="." method="_on_detection_area_body_entered"]
+[connection signal="body_exited" from="DetectionArea" to="." method="_on_detection_area_body_exited"]
+[connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]
+[connection signal="body_exited" from="Hitbox" to="." method="_on_hitbox_body_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
