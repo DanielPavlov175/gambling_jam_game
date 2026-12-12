@@ -1,6 +1,5 @@
 extends Weapon
 
-@onready var attack_area: Area2D = $AttackArea
 @onready var muzzle: Marker2D = $Muzzle
 
 
@@ -15,4 +14,4 @@ func attack():
 	if not result.is_empty():
 		var hit_object = result.collider
 		if hit_object.is_in_group("enemies"):
-			hit_object.get_hit(damage)
+			hit_object.take_damage(damage)
