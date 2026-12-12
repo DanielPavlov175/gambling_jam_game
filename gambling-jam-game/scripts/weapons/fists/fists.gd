@@ -5,6 +5,10 @@ var tween: Tween
 @onready var fist1: AnimatedSprite2D = $fist1
 @onready var fist2: AnimatedSprite2D = $fist2
 
+func _ready() -> void:
+	damage = 5
+	attack_speed = 0.1
+	durability = 10
 
 func attack():
 	if tween and tween.is_valid():

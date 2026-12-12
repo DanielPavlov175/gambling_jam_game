@@ -15,16 +15,17 @@ animations = [{
 }]
 
 [node name="Pistol" type="Node2D" unique_id=868491801]
+scale = Vector2(0.2, 0.2)
 script = ExtResource("1_4jni1")
 attack_speed = null
 damage = null
 durability = null
-weapons_range = null
 
 [node name="Node2D" type="Node2D" parent="." unique_id=82947965]
 
 [node name="PistolAnimation" type="AnimatedSprite2D" parent="Node2D" unique_id=1914836762]
+position = Vector2(104.99999, -14.999998)
 sprite_frames = SubResource("SpriteFrames_4jni1")
 
 [node name="Muzzle" type="Marker2D" parent="." unique_id=392754392]
-position = Vector2(165, -36)
+position = Vector2(265, -59.999996)

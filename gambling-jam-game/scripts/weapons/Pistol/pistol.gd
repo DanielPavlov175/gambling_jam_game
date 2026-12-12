@@ -2,6 +2,10 @@ extends Weapon
 
 @onready var muzzle: Marker2D = $Muzzle
 
+func _ready() -> void:
+	damage = 7
+	attack_speed = 0.3
+	durability = 10
 
 func attack():
 	var space_state = get_world_2d().direct_space_state
