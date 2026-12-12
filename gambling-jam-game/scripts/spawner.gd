@@ -1,7 +1,7 @@
 extends Node2D
 
 @onready var time_between: Timer = $time_between_enemies
-const ENEMY = preload("uid://dd1ahuim4d2pu")
+const ENEMY = preload("uid://dr71ty5bh01a8")
 const FAST_ENEMY = preload("uid://ws3os62n2umm")
 const TANK_ENEMY = preload("uid://dd1ahuim4d2pu")
 
