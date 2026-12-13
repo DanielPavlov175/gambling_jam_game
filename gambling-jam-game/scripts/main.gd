@@ -1,5 +1,6 @@
 extends Node2D
 @onready var spawner: Node2D = $spawner
+var PLAYER = preload("uid://dtwmscq2b34fp")
 
 signal spawn_enemies
 
@@ -17,6 +18,7 @@ func _process(_delta: float) -> void:
 func next_wave():
 	Manager.wave += 1
 	Manager.wave_points *= 2
+	PLAYER.health += 10
 	print("WAVE ", Manager.wave)
 	print(Manager.wave_points)
 	spawn_enemies.emit()

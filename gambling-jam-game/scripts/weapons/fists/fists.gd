@@ -3,7 +3,7 @@ extends Weapon
 var tween: Tween
 @onready var attack_area: Area2D = $AttackArea
 @onready var fist1: AnimatedSprite2D = $fist1
-@onready var fist2: AnimatedSprite2D = $fist2
+@onready var audio: AudioStreamPlayer2D = $AudioStreamPlayer2D
 
 func _ready() -> void:
 	damage = 5
@@ -11,6 +11,8 @@ func _ready() -> void:
 	durability = 10
 
 func attack():
+	audio.play()
+	
 	if tween and tween.is_valid():
 		tween.kill()
 	
@@ -19,7 +21,5 @@ func attack():
 			enemy.take_damage(damage)
 	
 	tween = create_tween()
-	tween.tween_property(fist1, "position", Vector2(300,0), 0.1)
-	tween.tween_property(fist1, "position", Vector2.ZERO, 0.1)
-	tween.tween_property(fist2, "position", Vector2(300,0), 0.1)
-	tween.tween_property(fist2, "position", Vector2.ZERO, 0.1)
+	tween.tween_property(fist1, "position", Vector2(300,0), attack_speed / 2)
+	tween.tween_property(fist1, "position", Vector2.ZERO, attack_speed / 2)

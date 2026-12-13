@@ -2,13 +2,16 @@
 
 [ext_resource type="Texture2D" uid="uid://puvrntmkgkr2" path="res://assets/fists.png" id="1_m765l"]
 [ext_resource type="Script" uid="uid://de7vnsnr8cggv" path="res://scripts/weapons/fists/fists.gd" id="1_mektr"]
-[ext_resource type="Texture2D" uid="uid://bcmhqu54rjrs8" path="res://assets/fists2.png" id="3_d7ndd"]
+[ext_resource type="AudioStream" uid="uid://bumbi4vb66jbh" path="res://music_and_sfx/melee.wav" id="3_d7ndd"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_1e05y"]
+load_path = "res://.godot/imported/fists2.png-49063d3cb04abcae75a5813a57033714.ctex"
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_1e05y"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("3_d7ndd")
+"texture": SubResource("CompressedTexture2D_1e05y")
 }],
 "loop": 1,
 "name": &"default",
@@ -34,6 +37,7 @@ scale = Vector2(0.3, 0.3)
 script = ExtResource("1_mektr")
 
 [node name="fist2" type="AnimatedSprite2D" parent="." unique_id=31628601]
+visible = false
 scale = Vector2(0.99999976, 0.99999976)
 sprite_frames = SubResource("SpriteFrames_1e05y")
 
@@ -48,3 +52,7 @@ collision_mask = 4
 position = Vector2(153.9997, 0)
 scale = Vector2(0.9999992, 0.9999992)
 shape = SubResource("RectangleShape2D_d7ndd")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1427346209]
+stream = ExtResource("3_d7ndd")
+volume_db = -10.0

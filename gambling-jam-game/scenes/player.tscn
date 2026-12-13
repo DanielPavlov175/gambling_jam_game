@@ -7,6 +7,8 @@
 [ext_resource type="PackedScene" uid="uid://dkkggr2sixe2a" path="res://scenes/weapons/fists.tscn" id="5_qlg0r"]
 [ext_resource type="PackedScene" uid="uid://bwal878okgapp" path="res://scenes/weapons/pistol.tscn" id="5_tuyoq"]
 [ext_resource type="PackedScene" uid="uid://bpmxpv55wo6ns" path="res://scenes/weapons/scythe.tscn" id="6_fjrip"]
+[ext_resource type="AudioStream" uid="uid://cf47xpctn7yfk" path="res://music_and_sfx/player_hurt.wav" id="8_smehm"]
+[ext_resource type="AudioStream" uid="uid://bog35pnxdmfie" path="res://music_and_sfx/dash.wav" id="8_ur7pv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(67, 63)
@@ -26,6 +28,7 @@ polygon = PackedVector2Array(-34, -32, 33, -32, 33, 31, -34, 31)
 one_shot = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=251672518]
+offset = Vector2(0, -200)
 zoom = Vector2(0.6, 0.6)
 position_smoothing_enabled = true
 
@@ -36,8 +39,20 @@ script = ExtResource("2_g2els")
 script = ExtResource("3_dqkch")
 weapon_pool = Array[PackedScene]([ExtResource("4_qlg0r"), ExtResource("5_tuyoq"), ExtResource("6_fjrip"), ExtResource("5_qlg0r")])
 
+[node name="AttackTimer" type="Timer" parent="WeaponManager" unique_id=163764008]
+one_shot = true
+
 [node name="i_seconds" type="Timer" parent="." unique_id=538332754]
 wait_time = 0.5
 one_shot = true
 
+[node name="dashAudio" type="AudioStreamPlayer2D" parent="." unique_id=1158011102]
+stream = ExtResource("8_ur7pv")
+volume_db = -10.0
+
+[node name="hurtAudio" type="AudioStreamPlayer2D" parent="." unique_id=1960881633]
+stream = ExtResource("8_smehm")
+
+[connection signal="dashing" from="." to="WeaponManager" method="_on_player_dashing"]
+[connection signal="not_dashing" from="." to="WeaponManager" method="_on_player_not_dashing"]
 [connection signal="timeout" from="i_seconds" to="." method="_on_i_seconds_timeout"]

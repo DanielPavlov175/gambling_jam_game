@@ -8,9 +8,13 @@
 [ext_resource type="PackedScene" uid="uid://c41g32vetw40v" path="res://scenes/ui.tscn" id="6_o6xl0"]
 [ext_resource type="Script" uid="uid://dnm2ksvbhjry7" path="res://scripts/spawner.gd" id="6_tefeu"]
 [ext_resource type="Script" uid="uid://bjsl0oulie8f6" path="res://scripts/next_wave.gd" id="7_tipki"]
+[ext_resource type="Texture2D" uid="uid://dt1mw6l543jll" path="res://assets/background.png" id="9_85g3d"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
-size = Vector2(4689, 165)
+size = Vector2(6432.5, 165)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_85g3d"]
+size = Vector2(20, 557)
 
 [node name="main" type="Node2D" unique_id=1150413432]
 script = ExtResource("1_o6xl0")
@@ -18,14 +22,16 @@ script = ExtResource("1_o6xl0")
 [node name="World" type="StaticBody2D" parent="." unique_id=315062470]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World" unique_id=1316481604]
-position = Vector2(1653.5, 155)
+position = Vector2(781.25, 126)
 shape = SubResource("RectangleShape2D_g4v7s")
 
-[node name="Polygon2D" type="Polygon2D" parent="World" unique_id=1095966103]
-position = Vector2(-845.0294, -20.84848)
-scale = Vector2(3.4779413, 0.9878788)
-color = Color(0, 0, 0, 1)
-polygon = PackedVector2Array(45, 95, 452, 95, 1407.4503, 96.01227, 452, 260, 44, 260)
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="World" unique_id=1419907878]
+position = Vector2(-678, -183.5)
+shape = SubResource("RectangleShape2D_85g3d")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="World" unique_id=957346501]
+position = Vector2(3584, -218)
+shape = SubResource("RectangleShape2D_85g3d")
 
 [node name="Player" parent="." unique_id=2073312956 instance=ExtResource("1_o5qli")]
 position = Vector2(-333, -5)
@@ -67,14 +73,36 @@ position = Vector2(-402, -300)
 script = ExtResource("6_tefeu")
 
 [node name="time_between_enemies" type="Timer" parent="spawner" unique_id=505796157]
+wait_time = 1.5
 one_shot = true
 
 [node name="spawner2" type="Node2D" parent="." unique_id=1076584370]
-position = Vector2(3600, -300)
+position = Vector2(2112, -353)
 script = ExtResource("6_tefeu")
 
 [node name="time_between_enemies" type="Timer" parent="spawner2" unique_id=660361825]
+wait_time = 1.5
 one_shot = true
+
+[node name="background" type="Sprite2D" parent="." unique_id=1724724231]
+z_index = -4096
+position = Vector2(1578, -453)
+scale = Vector2(2.2280273, 1.1571082)
+texture = ExtResource("9_85g3d")
+
+[node name="background2" type="Sprite2D" parent="." unique_id=421300987]
+z_index = -4096
+position = Vector2(6141, -453)
+scale = Vector2(2.2280273, 1.1571082)
+texture = ExtResource("9_85g3d")
+flip_h = true
+
+[node name="background3" type="Sprite2D" parent="." unique_id=987172640]
+z_index = -4096
+position = Vector2(-2975, -453)
+scale = Vector2(2.2280273, 1.1571082)
+texture = ExtResource("9_85g3d")
+flip_h = true
 
 [connection signal="spawn_enemies" from="." to="spawner" method="_on_spawn_enemies"]
 [connection signal="spawn_enemies" from="." to="spawner2" method="_on_spawn_enemies"]

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ws3os62n2umm"]
 
 [ext_resource type="Script" uid="uid://3ll20bmml1dk" path="res://scripts/enemies/fast_enemy.gd" id="1_hu2wp"]
+[ext_resource type="AudioStream" uid="uid://dpyt7763056bk" path="res://music_and_sfx/enemy_hurt.wav" id="2_7dcje"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(101, 141)
@@ -42,7 +43,9 @@ scale = Vector2(0.45, 0.45)
 shape = SubResource("RectangleShape2D_md0e3")
 
 [node name="Timer" type="Timer" parent="." unique_id=1566457267]
-wait_time = 0.5
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=671503478]
+stream = ExtResource("2_7dcje")
 
 [connection signal="body_entered" from="DetectionArea" to="." method="_on_detection_area_body_entered"]
 [connection signal="body_exited" from="DetectionArea" to="." method="_on_detection_area_body_exited"]

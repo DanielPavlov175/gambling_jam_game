@@ -4,6 +4,6 @@
 
 [resource]
 script = ExtResource("1_mw5we")
-max_health = 150
-move_speed = 75
+max_health = 100
+move_speed = 150
 contact_damage = 25

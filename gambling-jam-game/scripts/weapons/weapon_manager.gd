@@ -4,13 +4,17 @@ extends Node
 @export var weapon_pool: Array[PackedScene]
 var available_weapons: Array[PackedScene] = []
 var current_weapon: Weapon
+var dashing: bool
+@onready var attack_timer: Timer = $AttackTimer
 
 func _ready() -> void:
 	switch_weapon()
 
 func _physics_process(_delta: float) -> void:
-	if Input.is_action_just_pressed("attack"):
+	attack_timer.wait_time = current_weapon.attack_speed
+	if Input.is_action_pressed("attack") and attack_timer.is_stopped() and dashing == false:
 		attack()
+		attack_timer.start()
 
 
 func reset_weapon_pool():
@@ -28,3 +32,11 @@ func switch_weapon():
 func attack():
 	if current_weapon:
 		current_weapon.attack()
+
+
+func _on_player_dashing() -> void:
+	dashing = true
+
+
+func _on_player_not_dashing() -> void:
+	dashing = false

@@ -1,6 +1,7 @@
 extends Weapon
 
 @onready var muzzle: Marker2D = $Muzzle
+@onready var audio: AudioStreamPlayer2D = $AudioStreamPlayer2D
 
 func _ready() -> void:
 	damage = 7
@@ -8,6 +9,7 @@ func _ready() -> void:
 	durability = 10
 
 func attack():
+	audio.play()
 	var space_state = get_world_2d().direct_space_state
 	var origin = muzzle.global_position
 	var direction = (get_global_mouse_position() - origin).normalized()

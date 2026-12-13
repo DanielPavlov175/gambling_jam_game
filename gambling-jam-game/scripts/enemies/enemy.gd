@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 @onready var damage_timer: Timer = $Timer
 @onready var hitbox: Area2D = $Hitbox
+@onready var audio_hurt: AudioStreamPlayer2D = $AudioStreamPlayer2D
 
 var ENEMY = preload("uid://bnroxa50r2hfu")
 
@@ -60,6 +61,7 @@ func _on_hitbox_body_exited(_body: Node2D) -> void:
 		damage_timer.stop()
 
 func take_damage(incoming_damage:int):
+	audio_hurt.play()
 	health -= incoming_damage
 	if health <= 0:
 		die()

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dd1ahuim4d2pu"]
 
 [ext_resource type="Script" uid="uid://dp4urxwb8ix3p" path="res://scripts/enemies/tank_enemy.gd" id="1_oyqd1"]
+[ext_resource type="AudioStream" uid="uid://dpyt7763056bk" path="res://music_and_sfx/enemy_hurt.wav" id="2_1jugj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(101, 141)
@@ -41,7 +42,9 @@ position = Vector2(-0.5, -0.5)
 shape = SubResource("RectangleShape2D_md0e3")
 
 [node name="Timer" type="Timer" parent="." unique_id=1566457267]
-wait_time = 0.5
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=945995860]
+stream = ExtResource("2_1jugj")
 
 [connection signal="body_entered" from="DetectionArea" to="." method="_on_detection_area_body_entered"]
 [connection signal="body_exited" from="DetectionArea" to="." method="_on_detection_area_body_exited"]

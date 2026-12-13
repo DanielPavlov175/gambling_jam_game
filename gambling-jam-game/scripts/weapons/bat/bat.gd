@@ -3,14 +3,17 @@ extends Weapon
 var tween: Tween
 @onready var attack_area: Area2D = $AttackArea
 @onready var bat: Node2D = $Node2D
+@onready var audio: AudioStreamPlayer2D = $AudioStreamPlayer2D
 
 #Weapon stats
 func _ready() -> void:
 	damage = 10
-	attack_speed = 0.3
+	attack_speed = 0.5
 	durability = 10
 
 func attack():
+	audio.play()
+	
 	if tween and tween.is_valid():
 		tween.kill()
 	
@@ -21,5 +24,5 @@ func attack():
 
 	bat.rotation_degrees = -40
 	tween = create_tween()
-	tween.tween_property(bat, "rotation_degrees", 40, 0.2)
-	tween.tween_property(bat, "rotation_degrees", 0, 0.2)
+	tween.tween_property(bat, "rotation_degrees", 40, attack_speed / 2)
+	tween.tween_property(bat, "rotation_degrees", 0, attack_speed / 2)

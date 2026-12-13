@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bcmhqu54rjrs8"
-path="res://.godot/imported/fists2.png-49063d3cb04abcae75a5813a57033714.ctex"
+uid="uid://cjn6yw7cvcm"
+path="res://.godot/imported/tileset03.png-a8f1548cd871ad4b2831d143f8fe8a60.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/fists2.png"
-dest_files=["res://.godot/imported/fists2.png-49063d3cb04abcae75a5813a57033714.ctex"]
+source_file="res://assets/tileset03.png"
+dest_files=["res://.godot/imported/tileset03.png-a8f1548cd871ad4b2831d143f8fe8a60.ctex"]
 
 [params]
 
