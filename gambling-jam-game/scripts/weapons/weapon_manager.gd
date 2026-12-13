@@ -9,7 +9,6 @@ var dashing: bool
 
 func _ready() -> void:
 	switch_weapon()
-	Manager.weapon_durability = current_weapon.durability
 
 func _physics_process(_delta: float) -> void:
 	attack_timer.wait_time = current_weapon.attack_speed
@@ -17,6 +16,7 @@ func _physics_process(_delta: float) -> void:
 		attack()
 		attack_timer.start()
 	print(current_weapon.durability)
+	Manager.weapon_durability = current_weapon.durability
 
 
 func reset_weapon_pool():
@@ -37,7 +37,6 @@ func attack():
 	if current_weapon:
 		current_weapon.attack()
 		current_weapon.durability -= 1
-		Manager.weapon_durability = current_weapon.durability
 		if current_weapon.durability < 0:
 			switch_weapon()
 
