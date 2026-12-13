@@ -9,6 +9,8 @@
 [ext_resource type="Script" uid="uid://dnm2ksvbhjry7" path="res://scripts/spawner.gd" id="6_tefeu"]
 [ext_resource type="Script" uid="uid://bjsl0oulie8f6" path="res://scripts/next_wave.gd" id="7_tipki"]
 [ext_resource type="Texture2D" uid="uid://dt1mw6l543jll" path="res://assets/background.png" id="9_85g3d"]
+[ext_resource type="AudioStream" uid="uid://chjrsruvlvy2d" path="res://music_and_sfx/gambler-x-gambler.wav" id="10_ya4ey"]
+[ext_resource type="Script" uid="uid://cm7276xwil45o" path="res://scripts/music.gd" id="11_eb6dy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(6432.5, 165)
@@ -26,7 +28,7 @@ position = Vector2(781.25, 126)
 shape = SubResource("RectangleShape2D_g4v7s")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="World" unique_id=1419907878]
-position = Vector2(-678, -183.5)
+position = Vector2(-1439, -235)
 shape = SubResource("RectangleShape2D_85g3d")
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="World" unique_id=957346501]
@@ -73,7 +75,6 @@ position = Vector2(-402, -300)
 script = ExtResource("6_tefeu")
 
 [node name="time_between_enemies" type="Timer" parent="spawner" unique_id=505796157]
-wait_time = 1.5
 one_shot = true
 
 [node name="spawner2" type="Node2D" parent="." unique_id=1076584370]
@@ -81,7 +82,6 @@ position = Vector2(2112, -353)
 script = ExtResource("6_tefeu")
 
 [node name="time_between_enemies" type="Timer" parent="spawner2" unique_id=660361825]
-wait_time = 1.5
 one_shot = true
 
 [node name="background" type="Sprite2D" parent="." unique_id=1724724231]
@@ -104,5 +104,12 @@ scale = Vector2(2.2280273, 1.1571082)
 texture = ExtResource("9_85g3d")
 flip_h = true
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=735788605]
+stream = ExtResource("10_ya4ey")
+volume_db = -10.0
+autoplay = true
+script = ExtResource("11_eb6dy")
+
 [connection signal="spawn_enemies" from="." to="spawner" method="_on_spawn_enemies"]
 [connection signal="spawn_enemies" from="." to="spawner2" method="_on_spawn_enemies"]
+[connection signal="finished" from="AudioStreamPlayer" to="AudioStreamPlayer" method="_on_finished"]

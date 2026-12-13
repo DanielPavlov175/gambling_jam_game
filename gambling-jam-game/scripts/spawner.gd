@@ -31,7 +31,11 @@ func _on_spawn_enemies() -> void:
 	Manager.enemy_count += enemies_spawn + fast_spawn + tank_spawn
 	
 	spawn(ENEMY, enemies_spawn)
+	time_between.start()
+	await time_between.timeout
 	spawn(FAST_ENEMY, fast_spawn)
+	time_between.start()
+	await time_between.timeout
 	spawn(TANK_ENEMY, tank_spawn)
 	
 

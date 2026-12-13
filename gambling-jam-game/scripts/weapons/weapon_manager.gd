@@ -15,7 +15,6 @@ func _physics_process(_delta: float) -> void:
 	if Input.is_action_pressed("attack") and attack_timer.is_stopped() and dashing == false:
 		attack()
 		attack_timer.start()
-	print(current_weapon.durability)
 	Manager.weapon_durability = current_weapon.durability
 
 
