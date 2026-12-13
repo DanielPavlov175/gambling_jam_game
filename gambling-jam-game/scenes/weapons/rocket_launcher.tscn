@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://biho7rpdyorwu"]
+
+[ext_resource type="Script" uid="uid://dxtklqdriorij" path="res://scripts/weapons/rocket_launcher/rocket_launcher.gd" id="1_yutam"]
+[ext_resource type="Texture2D" uid="uid://bj5lkyrxuyn5k" path="res://assets/rocket_launcher.png" id="2_l7tsv"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rlo2o"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_l7tsv")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="RocketLauncher" type="Node2D" unique_id=1779761146]
+scale = Vector2(0.31, 0.31)
+script = ExtResource("1_yutam")
+metadata/_custom_type_script = "uid://8kw4k5o3tof7"
+
+[node name="RocketLauncherAnimation" type="AnimatedSprite2D" parent="." unique_id=421018882]
+sprite_frames = SubResource("SpriteFrames_rlo2o")
+
+[node name="Muzzle" type="Marker2D" parent="." unique_id=1867330249]
+position = Vector2(154, 2)

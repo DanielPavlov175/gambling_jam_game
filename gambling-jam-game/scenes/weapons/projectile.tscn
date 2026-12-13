@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://kvgmymf6ucwn"]
+
+[ext_resource type="Script" uid="uid://c1c34u1mb7mbh" path="res://scripts/weapons/projectiles/projectile.gd" id="1_vl370"]
+[ext_resource type="Texture2D" uid="uid://bodwb1v2gtjp3" path="res://assets/rocket_launcher_projectile.png" id="2_qp4n5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qp4n5"]
+size = Vector2(94, 162)
+
+[node name="Projectile" type="Area2D" unique_id=1446160383]
+scale = Vector2(0.31, 0.31)
+collision_mask = 5
+script = ExtResource("1_vl370")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=4300915]
+position = Vector2(-107, -8)
+texture = ExtResource("2_qp4n5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1327784313]
+shape = SubResource("RectangleShape2D_qp4n5")
