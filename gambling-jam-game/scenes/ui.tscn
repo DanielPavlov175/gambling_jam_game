@@ -1,12 +1,17 @@
 [gd_scene format=3 uid="uid://c41g32vetw40v"]
 
-[ext_resource type="Script" uid="uid://c6vq5sovtflda" path="res://scripts/healthbar.gd" id="1_nt7q6"]
+[ext_resource type="Script" uid="uid://c6vq5sovtflda" path="res://scripts/ui.gd" id="1_nt7q6"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nt7q6"]
 bg_color = Color(1, 1, 0, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x4jx1"]
 bg_color = Color(0.5508274, 0, 0.1654374, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gdt2y"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wm3ai"]
+bg_color = Color(1.347661e-06, 0.65178055, 0.8851138, 1)
 
 [node name="ui" type="Control" unique_id=1719312755]
 layout_mode = 3
@@ -34,6 +39,13 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_styles/background = SubResource("StyleBoxFlat_nt7q6")
 theme_override_styles/fill = SubResource("StyleBoxFlat_x4jx1")
+show_percentage = false
+
+[node name="ProgressBar2" type="ProgressBar" parent="VBoxContainer" unique_id=1263944057]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxEmpty_gdt2y")
+theme_override_styles/fill = SubResource("StyleBoxFlat_wm3ai")
 show_percentage = false
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="." unique_id=324857807]

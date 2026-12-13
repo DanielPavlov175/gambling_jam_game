@@ -9,7 +9,8 @@ var PLAYER = preload("uid://dtwmscq2b34fp")
 func _ready() -> void:
 	damage = 20
 	attack_speed = 0.9
-	durability = 10
+	durability = 3
+	Manager.max_weapon_durability = durability
 
 func attack():
 	audio.play()

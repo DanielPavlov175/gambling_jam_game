@@ -9,12 +9,14 @@ var dashing: bool
 
 func _ready() -> void:
 	switch_weapon()
+	Manager.weapon_durability = current_weapon.durability
 
 func _physics_process(_delta: float) -> void:
 	attack_timer.wait_time = current_weapon.attack_speed
 	if Input.is_action_pressed("attack") and attack_timer.is_stopped() and dashing == false:
 		attack()
 		attack_timer.start()
+	print(current_weapon.durability)
 
 
 func reset_weapon_pool():
@@ -22,6 +24,8 @@ func reset_weapon_pool():
 	available_weapons.shuffle()
 
 func switch_weapon():
+	if current_weapon:
+		current_weapon.queue_free()
 	if available_weapons.is_empty():
 		reset_weapon_pool()
 	
@@ -32,6 +36,10 @@ func switch_weapon():
 func attack():
 	if current_weapon:
 		current_weapon.attack()
+		current_weapon.durability -= 1
+		Manager.weapon_durability = current_weapon.durability
+		if current_weapon.durability < 0:
+			switch_weapon()
 
 
 func _on_player_dashing() -> void:

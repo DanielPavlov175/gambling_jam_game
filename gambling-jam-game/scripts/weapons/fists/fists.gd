@@ -8,7 +8,8 @@ var tween: Tween
 func _ready() -> void:
 	damage = 5
 	attack_speed = 0.1
-	durability = 10
+	durability = 25
+	Manager.max_weapon_durability = durability
 
 func attack():
 	audio.play()

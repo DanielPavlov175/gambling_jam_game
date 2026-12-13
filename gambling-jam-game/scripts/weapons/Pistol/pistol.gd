@@ -7,6 +7,7 @@ func _ready() -> void:
 	damage = 7
 	attack_speed = 0.3
 	durability = 10
+	Manager.max_weapon_durability = durability
 
 func attack():
 	audio.play()
