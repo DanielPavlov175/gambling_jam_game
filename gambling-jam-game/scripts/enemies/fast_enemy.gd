@@ -3,6 +3,7 @@ extends CharacterBody2D
 @onready var damage_timer: Timer = $Timer
 @onready var hitbox: Area2D = $Hitbox
 @onready var audio_hurt: AudioStreamPlayer2D = $AudioStreamPlayer2D
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 
 const FAST_ENEMY = preload("uid://cq68k172nlkp3")
 var speed: int
@@ -33,6 +34,12 @@ func _on_detection_area_body_exited(player_body: CharacterBody2D) -> void:
 func chase_player():
 	if player:
 		var direction= (player.global_position - global_position).normalized()
+		
+		if direction.x > 0:
+			sprite.flip_h = false
+		elif direction.x < 0:
+			sprite.flip_h = true
+		
 		velocity.x = direction.x*speed
 	else:
 		velocity.x = 0

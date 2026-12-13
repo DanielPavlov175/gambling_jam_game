@@ -16,6 +16,7 @@ signal not_dashing
 @onready var dash_cooldown: Timer = $DashCooldown
 @onready var hurt_audio: AudioStreamPlayer2D = $hurtAudio
 @onready var dash_audio: AudioStreamPlayer2D = $dashAudio
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 
 
 const DEFAULT_MAX_HEALTH = 100
@@ -42,6 +43,8 @@ func _physics_process(delta: float) -> void:
 	death()
 	if Input.is_action_just_pressed("kill"):
 		PLAYER.health = 0
+	if invulnerable == true:
+		sprite.play("dash")
 	move_and_slide()
 
 func gravity(delta: float):
@@ -54,10 +57,21 @@ func jump():
 
 func move(delta: float):
 	var direction := Input.get_axis("left", "right")
+	
+	if direction > 0:
+		sprite.flip_h = false
+	elif direction < 0:
+		sprite.flip_h = true
+	
 	if direction:
 		velocity.x = move_toward(velocity.x, direction*SPEED, ACCEL*delta)
 	else:
 		velocity.x = move_toward(velocity.x, 0, ACCEL*delta)
+		
+	if direction == 0:
+		sprite.play("idle")
+	else:
+		sprite.play("move")
 
 func dash(delta: float):
 	if Input.is_action_just_pressed("dash") and dash_cooldown.is_stopped():

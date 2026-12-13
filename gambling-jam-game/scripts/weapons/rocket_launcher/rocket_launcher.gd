@@ -1,7 +1,7 @@
 extends Weapon
 
 @onready var muzzle: Marker2D = $Muzzle
-const PROJECTILE = preload("uid://5wfxyqcx3fr2")
+const PROJECTILE = preload("uid://kvgmymf6ucwn")
 var projectile: Projectile
 
 func _ready() -> void:

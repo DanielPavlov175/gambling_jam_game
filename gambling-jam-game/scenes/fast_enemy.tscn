@@ -2,27 +2,46 @@
 
 [ext_resource type="Script" uid="uid://3ll20bmml1dk" path="res://scripts/enemies/fast_enemy.gd" id="1_hu2wp"]
 [ext_resource type="AudioStream" uid="uid://dpyt7763056bk" path="res://music_and_sfx/enemy_hurt.wav" id="2_7dcje"]
+[ext_resource type="Texture2D" uid="uid://4ln20y7bnn5n" path="res://assets/fast1.png" id="3_ntp8x"]
+[ext_resource type="Texture2D" uid="uid://dklm048yshb5u" path="res://assets/fast2.png" id="4_rcg03"]
+[ext_resource type="Texture2D" uid="uid://c16n6y4k6h6i0" path="res://assets/fast3.png" id="5_srcli"]
+[ext_resource type="Texture2D" uid="uid://cwfvlkypf4lcr" path="res://assets/fast4.png" id="6_jl7o2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
-size = Vector2(101, 141)
+size = Vector2(228.88889, 154.94446)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
 radius = 546.00824
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_md0e3"]
-size = Vector2(101, 141)
+size = Vector2(228.88892, 153.33334)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xt3w6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_ntp8x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_rcg03")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_srcli")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_jl7o2")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="FastEnemy" type="CharacterBody2D" unique_id=1516238026 groups=["enemies"]]
 collision_layer = 4
 script = ExtResource("1_hu2wp")
 
-[node name="Polygon2D" type="Polygon2D" parent="." unique_id=652210810]
-position = Vector2(-0.17910528, 0)
-scale = Vector2(0.64179105, 1)
-color = Color(1, 0.7995689, 0.7661802, 1)
-polygon = PackedVector2Array(-34, -32, 33, -32, 33, -0.32569885, 33, 31, -34, 31)
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=890287841]
+position = Vector2(10.500002, 3.1375008)
 scale = Vector2(0.45, 0.45)
 shape = SubResource("RectangleShape2D_g4v7s")
 
@@ -39,7 +58,7 @@ collision_layer = 0
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1487618725]
-position = Vector2(-0.5, -0.5)
+position = Vector2(10.500001, 2.500002)
 scale = Vector2(0.45, 0.45)
 shape = SubResource("RectangleShape2D_md0e3")
 
@@ -47,6 +66,11 @@ shape = SubResource("RectangleShape2D_md0e3")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=671503478]
 stream = ExtResource("2_7dcje")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1008607701]
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_xt3w6")
+autoplay = "default"
 
 [connection signal="body_entered" from="DetectionArea" to="." method="_on_detection_area_body_entered"]
 [connection signal="body_exited" from="DetectionArea" to="." method="_on_detection_area_body_exited"]
