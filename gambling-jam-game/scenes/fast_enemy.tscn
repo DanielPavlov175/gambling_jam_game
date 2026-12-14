@@ -71,6 +71,7 @@ stream = ExtResource("2_7dcje")
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_xt3w6")
 autoplay = "default"
+frame_progress = 0.23225707
 
 [connection signal="body_entered" from="DetectionArea" to="." method="_on_detection_area_body_entered"]
 [connection signal="body_exited" from="DetectionArea" to="." method="_on_detection_area_body_exited"]
