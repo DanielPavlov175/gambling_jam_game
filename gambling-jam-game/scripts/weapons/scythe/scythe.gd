@@ -22,7 +22,7 @@ func attack():
 	for enemy in attack_area.get_overlapping_bodies():
 		if enemy.is_in_group("enemies"):
 			enemy.take_damage(damage)
-			PLAYER.health += 3
+			PLAYER.health += 7
 			
 	scythe.rotation_degrees = -180
 	tween = create_tween()

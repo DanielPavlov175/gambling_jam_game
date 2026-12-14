@@ -8,13 +8,13 @@
 [ext_resource type="Texture2D" uid="uid://d3qf3hst1ilxg" path="res://assets/enemy4.png" id="6_ipns3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
-size = Vector2(128.88889, 200.00002)
+size = Vector2(62.22222, 195.55556)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
 radius = 546.00824
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_md0e3"]
-size = Vector2(124.44445, 200.00002)
+size = Vector2(62.22222, 195.55557)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_8qclf"]
 animations = [{

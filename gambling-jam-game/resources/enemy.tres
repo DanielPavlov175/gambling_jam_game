@@ -6,5 +6,5 @@
 script = ExtResource("1_hnbe0")
 max_health = 50
 move_speed = 200
-contact_damage = 10
+contact_damage = 5
 metadata/_custom_type_script = "uid://ilmh4m5tke01"

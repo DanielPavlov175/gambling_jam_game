@@ -17,7 +17,7 @@ func _process(_delta: float) -> void:
 
 func next_wave():
 	Manager.wave += 1
-	Manager.wave_points *= 2
+	Manager.wave_points *= 1.4
 	PLAYER.health += 10
 	print("WAVE ", Manager.wave)
 	print(Manager.wave_points)

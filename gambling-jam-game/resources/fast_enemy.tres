@@ -6,4 +6,4 @@
 script = ExtResource("1_3rk1a")
 max_health = 25
 move_speed = 400
-contact_damage = 25
+contact_damage = 15

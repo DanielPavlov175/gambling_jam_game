@@ -3,7 +3,7 @@ extends CharacterBody2D
 var PLAYER = preload("uid://dtwmscq2b34fp")
 
 const SPEED = 300.0
-const JUMP_VELOCITY = -400.0
+const JUMP_VELOCITY = -500.0
 const ACCEL = 2000
 const DASH_SPEED = 1500
 const DASH_FRICTION = 10000

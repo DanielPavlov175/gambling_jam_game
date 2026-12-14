@@ -8,13 +8,13 @@
 [ext_resource type="Texture2D" uid="uid://cwfvlkypf4lcr" path="res://assets/fast4.png" id="6_jl7o2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
-size = Vector2(228.88889, 154.94446)
+size = Vector2(162.22223, 153.33334)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
 radius = 546.00824
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_md0e3"]
-size = Vector2(228.88892, 153.33334)
+size = Vector2(162.22223, 153.33334)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_xt3w6"]
 animations = [{
@@ -41,7 +41,7 @@ collision_layer = 4
 script = ExtResource("1_hu2wp")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=890287841]
-position = Vector2(10.500002, 3.1375008)
+position = Vector2(10.500002, 2.500002)
 scale = Vector2(0.45, 0.45)
 shape = SubResource("RectangleShape2D_g4v7s")
 

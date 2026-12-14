@@ -16,6 +16,7 @@ animations = [{
 }]
 
 [node name="Pistol" type="Node2D" unique_id=868491801]
+z_index = -1
 scale = Vector2(0.3, 0.3)
 script = ExtResource("1_4jni1")
 

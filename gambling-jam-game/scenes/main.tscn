@@ -11,6 +11,8 @@
 [ext_resource type="Texture2D" uid="uid://dt1mw6l543jll" path="res://assets/background.png" id="9_85g3d"]
 [ext_resource type="AudioStream" uid="uid://chjrsruvlvy2d" path="res://music_and_sfx/gambler-x-gambler.wav" id="10_ya4ey"]
 [ext_resource type="Script" uid="uid://cm7276xwil45o" path="res://scripts/music.gd" id="11_eb6dy"]
+[ext_resource type="Texture2D" uid="uid://bfrow8i23yxib" path="res://assets/platform-legs2x.png" id="12_trceg"]
+[ext_resource type="Texture2D" uid="uid://rahionk1qsfd" path="res://assets/platform2x.png" id="13_a8y0u"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(6432.5, 165)
@@ -109,6 +111,32 @@ stream = ExtResource("10_ya4ey")
 volume_db = -10.0
 autoplay = true
 script = ExtResource("11_eb6dy")
+
+[node name="PlatformLegs2x" type="Sprite2D" parent="." unique_id=365567351]
+position = Vector2(-1520, -58)
+texture = ExtResource("12_trceg")
+
+[node name="PlatformLegs2x2" type="Sprite2D" parent="." unique_id=1070373682]
+position = Vector2(-1520, -205)
+texture = ExtResource("12_trceg")
+
+[node name="Platform2x" type="Sprite2D" parent="." unique_id=1769935777]
+position = Vector2(-1520, -331)
+scale = Vector2(1.9999999, 1.578125)
+texture = ExtResource("13_a8y0u")
+
+[node name="PlatformLegs2x3" type="Sprite2D" parent="." unique_id=99076175]
+position = Vector2(3669, -55)
+texture = ExtResource("12_trceg")
+
+[node name="PlatformLegs2x4" type="Sprite2D" parent="." unique_id=2073056384]
+position = Vector2(3669, -202)
+texture = ExtResource("12_trceg")
+
+[node name="Platform2x2" type="Sprite2D" parent="." unique_id=820287458]
+position = Vector2(3669, -331)
+scale = Vector2(1.9960947, 1.6406252)
+texture = ExtResource("13_a8y0u")
 
 [connection signal="spawn_enemies" from="." to="spawner" method="_on_spawn_enemies"]
 [connection signal="spawn_enemies" from="." to="spawner2" method="_on_spawn_enemies"]
